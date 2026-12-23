@@ -2,7 +2,7 @@
 layout: null
 calculator: true
 title: "測定チェックリスト（非反転増幅）"
-description: "4558・両電源非反転増幅（11kΩ・100kΩ）の周波数測定20点"
+description: "4558・両電源非反転増幅（11kΩ・100kΩ、入力0.5 Vpp）の周波数測定20点"
 icon: "✓"
 order: 31
 ---
@@ -12,12 +12,12 @@ order: 31
 <style>
 .group{margin-top:20px}.group h2{font-size:15px;color:var(--muted);margin-bottom:10px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.check{display:flex;align-items:center;gap:9px;margin:0;padding:12px 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--fg);cursor:pointer}.check input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}.check:has(input:checked){background:var(--soft);border-color:var(--accent)}.check:has(input:checked) span{text-decoration:line-through}.progress{height:8px;background:var(--bg);border-radius:8px;overflow:hidden;margin:12px 0}.progress div{height:100%;width:0;background:var(--accent);transition:width .15s}.count{font-weight:700;font-variant-numeric:tabular-nums}
 </style></head>
-<body><main><a class="back" href="../">← 計算機一覧</a><header><small>電子回路ツールボックス</small><h1>測定チェックリスト（非反転増幅）</h1><div class="muted">4558 / 両電源 / Rg = 11 kΩ / Rf = 100 kΩ / 理論利得 +10.09倍（20.08 dB）</div></header>
-<section class="panel"><div class="row"><span id="count" class="count" aria-live="polite">0 / 20 測定済み</span><button id="reset" type="button">リセット</button></div><div class="progress" aria-hidden="true"><div id="bar"></div></div><div id="groups"></div><p class="hint">測定した周波数にチェックしてください。チェックは同じブラウザ内に保存されます。前回の反転増幅の実測カットオフ約160～170 kHzを参考に、ノイズゲインの比から約175～185 kHzも候補とし、140～210 kHzを10 kHz刻みで測定します。小信号理論値は約297 kHz（GBW 3 MHzの仮定）で、いずれも実測を保証する値ではありません。低周波で測定した利得から−3 dBとなる周波数を求め、必要に応じてその前後を追加測定してください。</p></section></main>
+<body><main><a class="back" href="../">← 計算機一覧</a><header><small>電子回路ツールボックス</small><h1>測定チェックリスト（非反転増幅）</h1><div class="muted">4558 / 両電源 / Rg = 11 kΩ / Rf = 100 kΩ / 理論利得 +10.09倍（20.08 dB） / 入力 0.5 Vpp / 理想出力 5.05 Vpp</div></header>
+<section class="panel"><div class="row"><span id="count" class="count" aria-live="polite">0 / 20 測定済み</span><button id="reset" type="button">リセット</button></div><div class="progress" aria-hidden="true"><div id="bar"></div></div><div id="groups"></div><p class="hint">入力は0.5 Vppの正弦波。前回の反転増幅（入力約0.315 Vpp、実測カットオフ約160～170 kHz）から、スルーレート制限が支配的と仮定して出力振幅の比で換算すると、約100 kHzも候補です。今回は60～140 kHzを10 kHz刻みで測定します。小信号理論値は約297 kHz（GBW 3 MHzの仮定）です。1 kHzで出力クリッピングの有無を確認し、低周波実測利得−3 dBの前後と波形のひずみを確認してください。チェックは同じブラウザ内に保存されます。</p></section></main>
 <script>
 'use strict';
-const groups=[["低周波基準",[1,10,50,100]],["実測カットオフ候補付近（10 kHz刻み）",[140,150,160,170,180,190,200,210]],["小信号理論カットオフ付近",[250,275,300,325]],["高周波・減衰領域",[400,500,1000,2500]]];
-const key='electronics-toolbox:4558-non-inverting-11k-100k:checks:v1';
+const groups=[["低周波基準",[1,10,25,50]],["大信号測定・カットオフ候補（10 kHz刻み）",[60,70,80,90,100,110,120,130,140]],["減衰領域・小信号理論値付近",[150,175,200,250,300]],["高周波",[500,1000]]];
+const key='electronics-toolbox:4558-non-inverting-11k-100k:0.5vpp:checks:v1';
 const all=groups.flatMap(g=>g[1]);
 let done=new Set();
 try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))done=new Set(saved.filter(f=>all.includes(f)));}catch(e){}
