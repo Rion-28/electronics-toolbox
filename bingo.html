@@ -1,0 +1,49 @@
+---
+layout: null
+calculator: true
+title: みんなでビンゴ
+description: スマホで参加できる75球ビンゴ。主催者の抽選とビンゴ順位を共有。
+icon: "▦"
+order: 999
+---
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなでビンゴ | ツールボックス</title>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/bingo/bingo.css' | relative_url }}">
+<script src="{{ '/bingo/config.js' | relative_url }}" defer></script>
+<script src="{{ '/bingo/app.js' | relative_url }}" defer></script>
+</head>
+<body><main id="bingo" class="bingo-main">
+<a class="back" href="{{ '/' | relative_url }}">← ツールボックス</a>
+<div class="banner"><div><small>TOOLBOX / EVENT</small><h1>みんなでビンゴ</h1><p>みんなのカード、ひとつの抽選。</p></div><span class="logo" aria-hidden="true">B<span>・</span>G</span></div>
+<div id="alert" role="alert" hidden></div>
+<section id="landing">
+<div class="mode-select" aria-label="接続モード"><button id="online-mode" type="button" aria-pressed="true">オンライン</button><button id="demo-mode" type="button" aria-pressed="false">お試し</button></div>
+<p class="hint" id="mode-note"></p>
+<div class="entrance">
+<section class="panel entrance-panel"><h2>参加する</h2><p class="muted">主催者から共有されたルーム番号で参加。</p>
+<form id="join-form"><label for="room">ルーム番号</label><input id="room" required minlength="8" maxlength="8" placeholder="例：AB12CD34" autocomplete="off" spellcheck="false" autocapitalize="characters" pattern="[A-Fa-f0-9]{8}">
+<label for="nickname">ニックネーム</label><input id="nickname" maxlength="24" required placeholder="例：たろう" autocomplete="nickname">
+<button class="primary wide" type="submit" id="join">ビンゴに参加</button></form></section>
+<section class="panel entrance-panel"><h2>主催する</h2><p class="muted">ルームを作成して参加リンクを共有。</p>
+<form id="create-form"><div id="pass-wrap"><label for="passcode">主催者コード</label><input id="passcode" type="password" autocomplete="off" placeholder="管理者から受け取ったコード"></div>
+<button class="primary wide" id="create" type="submit">ルームを作成</button></form><button id="resume-host" type="button" class="wide secondary" hidden>前回の主催者画面を開く</button></section>
+</div></section>
+<section id="game" hidden>
+<div class="game-header"><div><div class="eyebrow" id="role-tag"></div><strong class="room-code" id="room-code"></strong></div><div class="game-meta"><span id="connection" role="status"></span><button id="leave" type="button">退出</button></div></div>
+<section class="draw-panel"><div class="draw-info"><div id="phase"></div><div class="draw-label">最新の抽選</div><div class="ball" id="ball">—</div><div id="progress-text" class="progress-text"></div><div class="progress-track"><div id="progress"></div></div></div><div class="stat-row"><div><b id="total">0</b><span>参加者</span></div><div><b id="reach-count">0</b><span>リーチ</span></div><div><b id="win-count">0</b><span>ビンゴ</span></div></div></section>
+<div id="host-view" hidden>
+<section class="panel"><div class="row"><h2>抽選操作</h2><span id="join-state" class="muted"></span></div><div class="actions"><button class="primary" id="draw" type="button">次の番号を抽選</button><button id="finish" type="button">抽選終了</button></div><p class="hint">最初の抽選で参加受付を締め切ります。同じ抽選でビンゴした人は同順位です。</p>
+<div class="invite"><label for="invite">参加リンク</label><div class="invite-row"><input id="invite" readonly><button id="copy" type="button">コピー</button></div><p class="hint" id="invite-note"></p></div></section>
+<section class="panel roster-panel"><div class="row"><h2>参加者・順位</h2><span id="roster-count" class="muted"></span></div><div id="roster"></div></section>
+</div>
+<div id="player-view" hidden>
+<section class="panel card-panel"><div class="row"><div><h2>あなたのカード</h2><p id="player-name" class="muted"></p></div><span id="badge" class="status-pill"></span></div><div id="board" class="board" aria-label="ビンゴカード"></div><div class="card-footer"><span id="hit-count"></span><span id="line-count"></span></div><p class="hint">当選した番号は自動でマークされます。</p></section></div>
+<section class="panel history-panel"><div class="row"><h2>抽選済みの番号</h2><span id="history-count" class="muted"></span></div><div class="history" id="history"></div></section>
+</section>
+<footer>みんなでビンゴ · 75球 / 5×5</footer>
+</main></body></html>
